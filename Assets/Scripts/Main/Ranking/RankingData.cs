@@ -30,7 +30,7 @@ public static class RankingData
         return data.datadetails;
     }
 
-    public static void Save_Score(int l_score,GameObject l_setactive)
+    public static void Save_Score(int l_score,Action<bool> objSetActive)
     {
         Data data = new Data();
 
@@ -42,7 +42,7 @@ public static class RankingData
 
             data.datadetails.Add(new DataDetail { Score = l_score, Name = string.Empty });
 
-            l_setactive.SetActive(true);
+            objSetActive?.Invoke(true);
 
             var sort_details = data.datadetails.OrderByDescending(x => x.Score).Take(5).ToList();
 
@@ -54,7 +54,7 @@ public static class RankingData
 
             data.datadetails.Add(new DataDetail { Score = l_score, Name = string.Empty });
 
-            l_setactive.SetActive(true);
+            objSetActive?.Invoke(true);
 
             var sort_details = data.datadetails.OrderByDescending(x => x.Score).ToList();
 

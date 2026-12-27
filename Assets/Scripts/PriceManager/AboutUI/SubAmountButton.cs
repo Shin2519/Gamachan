@@ -1,0 +1,159 @@
+﻿using System;
+using System.Collections;
+using UnityEngine;
+/// <summary>
+/// 精算ボタンを押したときの処理をするクラス
+/// </summary>
+public class SubAmountButton : MonoBehaviour
+{
+    public Action GameStateChangeCycle_ = null;
+    public Action<int> ComboDisplay_ = null;
+    public Action<int> SubDisplay_ = null;
+    public Action<bool,int> DisplayGrade_ = null;
+    public Action<int> GamaEmotionChange_ = null;
+    public Action<bool> SetActiveRegisterInputAndProductUI_ = null;
+    public Action<bool> SetActiveSub_ = null;
+    public Action<bool> SetActiveGrade_ = null;
+    public Action<bool> SetActiveCombo_ = null;
+
+    [SerializeField] DisplayAboutProduct DisplayProduct_ = null;
+
+    [SerializeField] GamachanRendererChange RendererChange_ = null;
+
+    [SerializeField] ChooseProducts Products_ = null;
+
+    [SerializeField] Tray Tray_ = null;
+
+    [SerializeField] private float DelayTime_ = 0;
+
+    private int Sub_ = 0;
+
+    private int Combo_ = 0;
+
+    private bool IsJudge_ = false;
+
+    void Start()
+    {
+        SetActiveButton(false);
+        Products_.SetActiveRegisterUI_ += SetActiveButton;
+    }
+
+    public void Deside()
+    {
+        if (IsJudge_) return;
+
+        StartCoroutine(Judge());
+    }
+
+    IEnumerator Judge()
+    {
+        IsJudge_ = true;
+
+        GameStateChangeCycle_?.Invoke();
+
+        SetActiveSub_?.Invoke(true);
+
+        Settlement();
+
+        yield return new WaitForSeconds(DelayTime_);
+
+        SetActiveGrade_?.Invoke(true);
+
+        int gradeNum = JudgeNum();
+
+        DisplayGrade_?.Invoke(true,gradeNum);
+
+        AnythingData.ChangeGrade(gradeNum);
+        Debug.Log(AnythingData.gradecount.Miss);
+
+        Displaycombo();
+
+        yield return new WaitForSeconds(DelayTime_);
+
+        if(RendererChange_.ModeChack())
+        {
+            AnythingData.anotherbonus.Golden++;
+        }
+
+        AllSetActive(false);
+        DisplayGrade_?.Invoke(false, gradeNum);
+        SetActiveButton(false);
+
+        GamaEmotionChange_?.Invoke(0);
+
+        GameStateChangeCycle_?.Invoke();
+
+        IsJudge_ = false;
+    }
+    void Settlement()
+    {
+        Sub_ = Tray_.InputMoney - DisplayProduct_.ProductPrice;
+
+        int sub = Sub_ < 0 ? 0 : Sub_;
+
+        SubDisplay_?.Invoke(sub);
+    }
+    int JudgeNum()
+    {
+        AnythingData.AddChangeMoney(Sub_);
+        if(Sub_<0)
+        {
+            GamaEmotionChange_?.Invoke(2);
+            Combo_ = 0;
+            return 1;
+        }
+        if(Sub_ <= 500)
+        {
+            Combo_++;
+            AnythingData.AddComboBonus(Combo_);
+            GamaEmotionChange_?.Invoke(1);
+            return 5;
+        }
+        else if(Sub_ >= 501 && Sub_ <= 750)
+        {
+            Combo_++;
+            AnythingData.AddComboBonus(Combo_);
+            GamaEmotionChange_?.Invoke(0);
+            return 4;
+        }
+        else if(Sub_ >= 751 && Sub_ <= 1000)
+        {
+            Combo_++;
+            AnythingData.AddComboBonus(Combo_);
+            GamaEmotionChange_?.Invoke(0);
+            return 3;
+        }
+        else
+        {
+            Combo_ = 0;
+            GamaEmotionChange_?.Invoke(2);
+            return 2;
+        }
+    }
+
+    void Displaycombo()
+    {
+        if (Combo_ <= 0) return;
+
+        int comboImageNum = Combo_ / 3;
+
+        if (comboImageNum % 3 != 0) return;
+
+        SetActiveCombo_?.Invoke(true);
+
+        ComboDisplay_?.Invoke(comboImageNum);
+    }
+
+    void AllSetActive(bool active)
+    {
+        SetActiveSub_?.Invoke(active);
+        SetActiveGrade_?.Invoke(active);
+        SetActiveCombo_?.Invoke(active);
+        SetActiveRegisterInputAndProductUI_?.Invoke(active);
+    }
+
+    public void SetActiveButton(bool active)
+    {
+        this.gameObject.SetActive(active);
+    }
+}

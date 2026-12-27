@@ -1,96 +1,69 @@
-﻿using System;
-using UnityEngine;
-
+﻿using UnityEngine;
+/// <summary>
+/// ガマちゃんの表情やモードを管理するクラス
+/// </summary>
 public class GamachanRendererChange : MonoBehaviour
 {
-    [SerializeField]
-    Gama_SpriteRenderer Gama_SpriteRenderer;
+    enum GamaState
+    {
+        None,
+        Normal,
+        Gold
+    }
 
-    SpriteRenderer GamaRenderer;
+    [SerializeField] private SubAmountButton Button_ = null;
+    [SerializeField] private Tray Tray_ = null;
 
-    Func<StateMashine.GamaState> GetGamaState;
+    [SerializeField] private GamaState State_ = GamaState.None;
+    [SerializeField] private Gama_SpriteRenderer Gama_SpriteRenderer;
+
+    private SpriteRenderer GamaRenderer;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         GamaRenderer = GetComponent<SpriteRenderer>();
+        State_ = GamaState.Normal;
         GamaRenderer.sprite = Gama_SpriteRenderer.GetGamaEmotion_Normal(0);
+        Button_.GamaEmotionChange_ = Emotion;
+        Tray_.GamaModeChange_ = ModeChange;
+        Tray_.GamaEmotionChange_ = Emotion;
     }
-
-    public void NomalAndGold()
+    /// <summary>
+    /// それぞれの状態の時の表情に切り替える関数
+    /// </summary>
+    /// <param name="emotionNum">何番目の表情にするのか</param>
+    void Emotion(int emotionNum)
     {
-        StateMashine.GamaState l_gamastate = GetGamaState();
-        switch (l_gamastate)
+        switch(State_)
         {
-            case StateMashine.GamaState.Nomal:
-                AudioManager.Instance.PlayBGM(AudioManager.Instance.BGM[0]);
-                GamaRenderer.sprite = Gama_SpriteRenderer.GetGamaEmotion_Normal(0);
-                break;
-            case StateMashine.GamaState.Gold:
-                AudioManager.Instance.PlayBGM(AudioManager.Instance.BGM[2]);
-                GamaRenderer.sprite = Gama_SpriteRenderer.GetGamaEmotion_Gold(0);
-                break;
+        case GamaState.Normal:
+             GamaRenderer.sprite = Gama_SpriteRenderer.GetGamaEmotion_Normal(emotionNum);
+             break;
+        case GamaState.Gold:
+             GamaRenderer.sprite = Gama_SpriteRenderer.GetGamaEmotion_Gold(emotionNum);
+             break;
+        }
+    }
+    /// <summary>
+    /// ガマちゃんのモードを切り替える関数
+    /// </summary>
+    /// <param name="modeNum">NormalかGoldか(2ならGold、それ以外ならNormal)</param>
+    void ModeChange(int modeNum)
+    {
+        if(modeNum==2)
+        {
+            State_ = GamaState.Gold;
+            AudioManager.Instance.PlayBGM(AudioManager.Instance.BGM[2]);
+        }
+        else
+        {
+            State_ = GamaState.Normal;
+            AudioManager.Instance.PlayBGM(AudioManager.Instance.BGM[0]);
         }
     }
 
-    void GradeAtNormal(StateMashine.Grade l_grade)
+    public bool ModeChack()
     {
-        switch (l_grade)
-        {
-            case StateMashine.Grade.Perfect:
-                GamaRenderer.sprite = Gama_SpriteRenderer.GetGamaEmotion_Normal(1);
-                break;
-            case StateMashine.Grade.Great:
-                GamaRenderer.sprite = Gama_SpriteRenderer.GetGamaEmotion_Normal(0);
-                break;
-            case StateMashine.Grade.Good:
-                GamaRenderer.sprite = Gama_SpriteRenderer.GetGamaEmotion_Normal(0);
-                break;
-            case StateMashine.Grade.Bad:
-                GamaRenderer.sprite = Gama_SpriteRenderer.GetGamaEmotion_Normal(2);
-                break;
-            case StateMashine.Grade.Miss:
-                GamaRenderer.sprite = Gama_SpriteRenderer.GetGamaEmotion_Normal(2);
-                break;
-        }
-    }
-    void GradeAtGold(StateMashine.Grade l_grade)
-    {
-        switch (l_grade)
-        {
-            case StateMashine.Grade.Perfect:
-                GamaRenderer.sprite = Gama_SpriteRenderer.GetGamaEmotion_Gold(1);
-                break;
-            case StateMashine.Grade.Great:
-                GamaRenderer.sprite = Gama_SpriteRenderer.GetGamaEmotion_Gold(0);
-                break;
-            case StateMashine.Grade.Good:
-                GamaRenderer.sprite = Gama_SpriteRenderer.GetGamaEmotion_Gold(0);
-                break;
-            case StateMashine.Grade.Bad:
-                GamaRenderer.sprite = Gama_SpriteRenderer.GetGamaEmotion_Gold(2);
-                break;
-            case StateMashine.Grade.Miss:
-                GamaRenderer.sprite = Gama_SpriteRenderer.GetGamaEmotion_Gold(2);
-                break;
-        }
-    }
-
-    public void NormalOrGold_GradeEmotion(StateMashine.Grade l_grade)
-    {
-        StateMashine.GamaState l_gamastate = GetGamaState();
-        switch (l_gamastate)
-        {
-            case StateMashine.GamaState.Nomal:
-                GradeAtNormal(l_grade);
-                break;
-            case StateMashine.GamaState.Gold:
-                GradeAtGold(l_grade);
-                break;
-        }
-    }
-
-    public void SetGamaState(Func<StateMashine.GamaState> l_gamastate)
-    {
-        GetGamaState = l_gamastate;
+        return State_ == GamaState.Gold;
     }
 }

@@ -95,18 +95,16 @@ public class ScoreCalculator : MonoBehaviour
     public ChallengeScoreResult CalculateChallenge()
     {
         ChallengeScoreResult r = new ChallengeScoreResult();
-        r.perfectScore = AnythingData.gradecount.PerfectCount * 5000;
-        r.greatScore = AnythingData.gradecount.GreatCount * 1000;
-        r.goodScore = AnythingData.gradecount.GoodCount * 300;
-        r.badScore = AnythingData.gradecount.BadCount * 100;
-        r.missScore = AnythingData.gradecount.MissCount * -100;
-        r.goldenBonus = AnythingData.anotherbonus.GoldenCount;
-        r.comboBonus = AnythingData.anotherbonus.ComboBonusCount;
-        r.speedBonus = AnythingData.anotherbonus.SpeedCount;
+        r.perfectScore = AnythingData.gradecount.Perfect * 5000;
+        r.greatScore = AnythingData.gradecount.Great * 1000;
+        r.goodScore = AnythingData.gradecount.Good * 300;
+        r.badScore = AnythingData.gradecount.Bad * 100;
+        r.missScore = AnythingData.gradecount.Miss * -100;
+        r.goldenBonus = AnythingData.anotherbonus.Golden;
+        r.comboBonus = AnythingData.anotherbonus.ComboBonus;
+        r.speedBonus = AnythingData.anotherbonus.Speed;
 
-        r.coinScore = AnythingData.anotherbonus.CoinBonusCount;
-
-        r.totalChange = AnythingData.anotherbonus.TotalChangeCount;
+        r.coinScore = AnythingData.anotherbonus.CoinBonus;
 
         r.totalScore =
             r.perfectScore +

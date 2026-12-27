@@ -4,12 +4,17 @@ using System;
 public class Coin : MonoBehaviour
 {
     [SerializeField, Header("初速度")]
-    private float v0;
+    private float v0_;
 
     [SerializeField, Header("金額")]
-    private int yen;
+    private int Yen_;
 
-    public int Yen => yen;
+    [SerializeField]
+    private int Bonus_;
+
+    public int Yen => Yen_;
+
+    public int Bonus => Bonus_;
 
     Action<Coin> onReturn;
     public void Initialize(Action<Coin> onReturn)

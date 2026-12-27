@@ -169,5 +169,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cf96d7b3cdc1c2042ad9b68473a02732, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Coin
-  v0: 0
-  yen: 50
+  v0_: 0
+  Yen_: 50
+  Bonus_: 10
