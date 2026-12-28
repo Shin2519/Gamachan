@@ -24,6 +24,6 @@ public class DisplayRankInUI : MonoBehaviour
 
     void SetActiveRankInUI(bool active)
     {
-        this.gameObject.SetActive(active);
+        gameObject.SetActive(active);
     }
 }

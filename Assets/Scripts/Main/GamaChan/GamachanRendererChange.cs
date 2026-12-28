@@ -24,6 +24,7 @@ public class GamachanRendererChange : MonoBehaviour
         GamaRenderer = GetComponent<SpriteRenderer>();
         State_ = GamaState.Normal;
         GamaRenderer.sprite = Gama_SpriteRenderer.GetGamaEmotion_Normal(0);
+        AudioManager.Instance.PlayBGM(AudioManager.Instance.BGM[0]);
         Button_.GamaEmotionChange_ = Emotion;
         Tray_.GamaModeChange_ = ModeChange;
         Tray_.GamaEmotionChange_ = Emotion;

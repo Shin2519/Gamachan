@@ -32,6 +32,8 @@ public class Tray : MonoBehaviour
 
     private float SaveGaugeAmount_ = 0;
 
+    [SerializeField] private float GaugeDownAmount_ = 0;
+
     private bool IsGaugeDown_ = false;
 
     private bool IsGaugeMax_ = false;
@@ -118,7 +120,7 @@ public class Tray : MonoBehaviour
     {
         while (GaugeAmount_ > 0)
         {
-            GaugeAmount_ -= Time.fixedDeltaTime;
+            GaugeAmount_ -= GaugeDownAmount_;
             UpdateGauge_?.Invoke(GaugeAmount_);
 
             yield return null;

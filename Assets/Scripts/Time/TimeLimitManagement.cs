@@ -19,7 +19,7 @@ public class TimeLimitManagement : MonoBehaviour
 
         TimeText_.UpdateTimeText(Timelimit_.CurrentTime);
 
-        if (Timelimit_.CurrentTime>=3) return;
+        if (Timelimit_.CurrentTime>3) return;
 
         StartCoroutine(CountDown_.CountDown(false));
     }

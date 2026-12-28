@@ -6,8 +6,6 @@ public class GameLoopManagement : MonoBehaviour
 
     [SerializeField] GameState gameState;
 
-    //新しく作成したクラス
-    [Header("新しく作成したクラス")]
     [SerializeField] DisplayCountDown CountDown_ = null;
     [SerializeField] DisplayAboutProduct AboutProduct_ = null;
     [SerializeField] DisplayResult Result_ = null;
@@ -18,8 +16,6 @@ public class GameLoopManagement : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        //skillDetail = new SkillDetail(AmountManagement);
-        //新しく組んだコード
         CountDown_.GameStateChangeCycle_ = GameStateChange;
         CountDown_.TimeLimitChange_ = TimeLimitChange;
         Products_.GameStateChangeCycle_ = GameStateChange;
@@ -72,7 +68,12 @@ public class GameLoopManagement : MonoBehaviour
         if(gameState!=GameState.ScorePhase)
         {
             gameState = GameState.ScorePhase;
-            Result_.SetActiveResultCanvas(true);
+            Result_.SetActiveResultUI(true);
         }
+    }
+
+    public bool IsGamachanTouch()
+    {
+        return gameState==GameState.GamaSakePhase;
     }
 }

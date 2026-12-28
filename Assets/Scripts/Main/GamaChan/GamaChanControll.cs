@@ -2,11 +2,13 @@
 
 public class GamaChanControll : MonoBehaviour
 {
-    [SerializeField] MouseInputProvider Input;
-    
-    [SerializeField] ProbabilityManager probability = new();
+    [SerializeField] private GameLoopManagement LoopManager_ = null;
 
-    DragOperation drag;
+    [SerializeField] private MouseInputProvider Input = null;
+    
+    [SerializeField] private ProbabilityManager probability = new();
+
+    private DragOperation drag = null;
 
     [SerializeField] float ShakeCharge;
 
@@ -37,6 +39,8 @@ public class GamaChanControll : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if(!LoopManager_.IsGamachanTouch())return;
+
         HandleDrag();
         shakecharge -= 2;
     }

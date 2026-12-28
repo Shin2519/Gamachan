@@ -21,6 +21,8 @@ public class ChooseProducts : MonoBehaviour
 
     private List<GameObject> DestroyProducts_ = new List<GameObject>(6);
 
+    private HorizontalLayoutGroup layout = null;
+
     void Start()
     {
         //ResourcesフォルダからGoodsButtonを読み込んで、取得する
@@ -72,10 +74,17 @@ public class ChooseProducts : MonoBehaviour
 
     void MissToGreatSpawnProductButton(int count)
     {
+        layout = ParentPanel_.GetComponent<HorizontalLayoutGroup>();
+
         DestroyProducts_ = new List<GameObject>(count);
         for(int i = 0;i < count;i++)
         {
             DestroyProducts_.Add(SpawnProductButtonCycle(ParentPanel_.transform));
+        }
+
+        if(count == 4)
+        {
+            layout.padding.left = -360;
         }
     }
     /// <summary>
@@ -97,6 +106,7 @@ public class ChooseProducts : MonoBehaviour
 
         button.onClick.AddListener(() =>
         {
+            layout.padding.left = 0;
             AudioManager.Instance.PlaySE(AudioManager.Instance.SE[4]);
             SetActiveRegisterUI_?.Invoke(true);
             AnythingData.InputProductData(chooseProduct.Data);

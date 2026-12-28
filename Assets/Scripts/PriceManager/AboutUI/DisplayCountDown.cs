@@ -77,7 +77,7 @@ public class DisplayCountDown : MonoBehaviour
         else
         {
             CountDownImage_.sprite = StartorFinish_[1];
-            yield return null;
+            yield return new WaitForSeconds(1.0f); 
             TimeLimitChange_?.Invoke();
             CountDown_.SetActive(false);
         }

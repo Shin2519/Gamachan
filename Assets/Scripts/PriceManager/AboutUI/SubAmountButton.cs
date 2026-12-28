@@ -41,7 +41,7 @@ public class SubAmountButton : MonoBehaviour
     public void Deside()
     {
         if (IsJudge_) return;
-
+        AudioManager.Instance.PlaySE(AudioManager.Instance.SE[6]);
         StartCoroutine(Judge());
     }
 
@@ -64,7 +64,6 @@ public class SubAmountButton : MonoBehaviour
         DisplayGrade_?.Invoke(true,gradeNum);
 
         AnythingData.ChangeGrade(gradeNum);
-        Debug.Log(AnythingData.gradecount.Miss);
 
         Displaycombo();
 
@@ -99,6 +98,7 @@ public class SubAmountButton : MonoBehaviour
         if(Sub_<0)
         {
             GamaEmotionChange_?.Invoke(2);
+            AudioManager.Instance.PlaySE(AudioManager.Instance.SE[15]);
             Combo_ = 0;
             return 1;
         }
@@ -106,6 +106,7 @@ public class SubAmountButton : MonoBehaviour
         {
             Combo_++;
             AnythingData.AddComboBonus(Combo_);
+            AudioManager.Instance.PlaySE(AudioManager.Instance.SE[8]);
             GamaEmotionChange_?.Invoke(1);
             return 5;
         }
@@ -113,6 +114,7 @@ public class SubAmountButton : MonoBehaviour
         {
             Combo_++;
             AnythingData.AddComboBonus(Combo_);
+            AudioManager.Instance.PlaySE(AudioManager.Instance.SE[9]);
             GamaEmotionChange_?.Invoke(0);
             return 4;
         }
@@ -120,12 +122,14 @@ public class SubAmountButton : MonoBehaviour
         {
             Combo_++;
             AnythingData.AddComboBonus(Combo_);
+            AudioManager.Instance.PlaySE(AudioManager.Instance.SE[10]);
             GamaEmotionChange_?.Invoke(0);
             return 3;
         }
         else
         {
             Combo_ = 0;
+            AudioManager.Instance.PlaySE(AudioManager.Instance.SE[11]);
             GamaEmotionChange_?.Invoke(2);
             return 2;
         }
@@ -135,9 +139,11 @@ public class SubAmountButton : MonoBehaviour
     {
         if (Combo_ <= 0) return;
 
+        if (Combo_ % 3 != 0) return;
+
         int comboImageNum = Combo_ / 3;
 
-        if (comboImageNum % 3 != 0) return;
+        AudioManager.Instance.PlaySE(AudioManager.Instance.SE[14]);
 
         SetActiveCombo_?.Invoke(true);
 

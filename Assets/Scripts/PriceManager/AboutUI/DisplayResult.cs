@@ -1,17 +1,15 @@
 ﻿using UnityEngine;
-using UnityEngine.UI;
 using DG.Tweening;
 using System.Collections;
 using System;
+using TMPro;
 public class DisplayResult : MonoBehaviour
 {
     public Action<bool> SetActiveRankInUI_ = null;
 
-    [SerializeField] private GameObject ResultCanvas_ = null;
-
     [SerializeField] private GameObject BackGround_ = null;
 
-    [SerializeField] private Text[] ScoreText_ = null;
+    [SerializeField] private TextMeshProUGUI[] ScoreText_ = null;
 
     [SerializeField] private RectTransform[] RectScoreGradeText_ = null;
 
@@ -23,13 +21,12 @@ public class DisplayResult : MonoBehaviour
 
     [SerializeField]private float MoveSpeed_ = 0;
 
-    private Vector2 InitGradePos = new Vector2(-200.0f,-500.0f);
+    private Vector2 InitGradePos = new Vector2(-250.0f,-550.0f);
 
-    private Vector2 InitBonusPos = new Vector2(-150.0f,-500.0f);
-
+    private Vector2 InitBonusPos = new Vector2(-170.0f,-550.0f);
     void Awake()
     {
-        SetActiveResultCanvas(false);
+        SetActiveResultUI(false);
         for (int i = 0; i < RectScoreGradeText_.Length; i++)
         {
             RectScoreGradeText_[i].anchoredPosition = InitGradePos;
@@ -40,7 +37,7 @@ public class DisplayResult : MonoBehaviour
         }
         for (int i = 0; i < RectScoreText_.Length; i++)
         {
-            RectScoreText_[i].anchoredPosition = InitBonusPos;
+            RectScoreText_[i].anchoredPosition = InitGradePos;
         }
     }
 
@@ -58,10 +55,9 @@ public class DisplayResult : MonoBehaviour
         ScoreText_[9].text = string.Format("{0}", AnythingData.TotalScore());
         StartCoroutine(TextMove());
     }
-    public void SetActiveResultCanvas(bool active)
+    public void SetActiveResultUI(bool active)
     {
         this.gameObject.SetActive(active);
-        ResultCanvas_.SetActive(active);
         BackGround_.SetActive(active);
     }
 
@@ -71,7 +67,7 @@ public class DisplayResult : MonoBehaviour
         float OffsetY = 0.0f;
         for (int i = 0;i < RectScoreGradeText_.Length;i++)
         {
-            RectScoreGradeText_[i].DOAnchorPosY(200.0f + OffsetY,MoveSpeed_);
+            RectScoreGradeText_[i].DOAnchorPosY(250.0f + OffsetY,MoveSpeed_);
 
             OffsetY -= 50.0f;
 
@@ -82,7 +78,7 @@ public class DisplayResult : MonoBehaviour
 
         for(int i = 0;i < RectScoreBonusText_.Length;i++)
         {
-            RectScoreBonusText_[i].DOAnchorPosY(-100.0f + OffsetY,MoveSpeed_);
+            RectScoreBonusText_[i].DOAnchorPosY(-50.0f + OffsetY,MoveSpeed_);
 
             OffsetY -= 50.0f;
 
@@ -95,7 +91,7 @@ public class DisplayResult : MonoBehaviour
         {
             RectScoreText_[i].DOAnchorPosY(-300 + OffsetY,MoveSpeed_);
 
-            OffsetY -= 150.0f;
+            OffsetY -= 100.0f;
 
             yield return new WaitForSeconds(DelayTime_);
         }
