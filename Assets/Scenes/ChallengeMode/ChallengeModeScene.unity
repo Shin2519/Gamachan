@@ -4161,7 +4161,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5313fb02a490581479376d99e0477de6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Timelimit
-  TimeLimit_: 30
+  TimeLimit_: 105
 --- !u!1001 &413487763
 PrefabInstance:
   m_ObjectHideFlags: 0

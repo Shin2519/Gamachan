@@ -34,8 +34,9 @@ public class DisplayTimeText : MonoBehaviour
     /// <param name="time">今の制限時間(秒数)</param>
     public void UpdateTimeText(float time)
     {
-        int minutes = Mathf.FloorToInt(time / 60);//割った結果の数を分にする
-        int seconds = Mathf.FloorToInt(time % 60);//割った結果の余りを秒にする
+        int totalSeconds = Mathf.CeilToInt(Mathf.Max(0f, time));
+        int minutes = Mathf.FloorToInt(totalSeconds / 60);//割った結果の数を分にする
+        int seconds = Mathf.FloorToInt(totalSeconds % 60);//割った結果の余りを秒にする
         Text_.text = string.Format("TIME:{0:D2}:{1:D2}", minutes, seconds);
     }
 }
