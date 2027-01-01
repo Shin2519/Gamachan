@@ -42,4 +42,9 @@ public class Timelimit : MonoBehaviour
 
         PastTime_ = CurrentTime_;
     }
+
+    public void SaveTime()
+    {
+        PastTime_ = CurrentTime_;
+    }
 }

@@ -35,7 +35,6 @@
     public static GradeType gradeType { get; private set; } = GradeType.Miss;
 
     public static int TotalChangeMoney { get; private set; } = 0;
-
     public static void AddChangeMoney(int addChange)
     {
         TotalChangeMoney -= addChange;
