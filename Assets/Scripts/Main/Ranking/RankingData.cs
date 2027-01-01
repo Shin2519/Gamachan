@@ -30,40 +30,35 @@ public static class RankingData
         return data.datadetails;
     }
 
-    public static void Save_Score(int l_score,Action<bool> objSetActive)
+    public static bool Save_Score(int score)
     {
         Data data = new Data();
 
         data = GetData(data);
 
-        if(data.datadetails.Count > 5&&l_score > data.datadetails[4].Score)
-        {
-            AudioManager.Instance.PlaySE(AudioManager.Instance.SE[16]);
+        if(!RankInCheck(data,score)) return false;
 
-            data.datadetails.Add(new DataDetail { Score = l_score, Name = string.Empty });
-
-            objSetActive?.Invoke(true);
-
-            var sort_details = data.datadetails.OrderByDescending(x => x.Score).Take(5).ToList();
-
-            data.datadetails = sort_details;
-        }
-        else
-        {
-            AudioManager.Instance.PlaySE(AudioManager.Instance.SE[16]);
-
-            data.datadetails.Add(new DataDetail { Score = l_score, Name = string.Empty });
-
-            objSetActive?.Invoke(true);
-
-            var sort_details = data.datadetails.OrderByDescending(x => x.Score).ToList();
-
-            data.datadetails = sort_details;
-        }
+        AddData(data, score);
 
         json = JsonUtility.ToJson(data);
 
         File.WriteAllText(filePath, json);
+
+        return true;
+    }
+
+    static bool RankInCheck(in Data data,int score)
+    {
+        return (data.datadetails.Count >= 5 && score > data.datadetails[4].Score)||(data.datadetails.Count < 5);
+    }
+
+    static void AddData(Data data,int score)
+    {
+        data.datadetails.Add(new DataDetail { Score = score, Name = string.Empty });
+
+        List<DataDetail> sort_details = data.datadetails.OrderByDescending(x => x.Score).ToList();
+
+        data.datadetails = sort_details;
     }
 
     public static void Save_Name(string l_name)
@@ -71,8 +66,6 @@ public static class RankingData
         Data data = new Data();
 
         data = GetData(data);
-
-        AudioManager.Instance.PlaySE(AudioManager.Instance.SE[16]);
 
         if (data.datadetails.Count > 0)
         {
@@ -97,6 +90,6 @@ public static class RankingData
 
             File.WriteAllText(filePath, json);
         }
-            return l_data;
+        return l_data;
     }
 }

@@ -6,23 +6,50 @@ using UnityEngine;
 /// </summary>
 public class SubAmountButton : MonoBehaviour
 {
+    /// <summary>
+    /// GameLoopManagementにあるGameStateChangeをSubAmountButton内で使うための変数
+    /// </summary>
     public Action GameStateChangeCycle_ = null;
+    /// <summary>
+    /// DisplayComboにあるDisplayCurrentComboをSubAmountButton内で使うための変数
+    /// </summary>
     public Action<int> ComboDisplay_ = null;
+    /// <summary>
+    /// DisplaySubTextにあるDisplaySubAmountをSubAmountButton内で使うための変数
+    /// </summary>
     public Action<int> SubDisplay_ = null;
+    /// <summary>
+    /// DisplayGradeImageにあるDisplayGradeをSubAmountButton内で使うための変数
+    /// </summary>
     public Action<bool,int> DisplayGrade_ = null;
+    /// <summary>
+    /// GamachanRendererChangeにあるEmotionをSubAmountButton内で使うための変数
+    /// </summary>
     public Action<int> GamaEmotionChange_ = null;
+    /// <summary>
+    /// 外部のクラスにあるレジの商品の値段やトレイに入れた金額を表示させるテキストUIをSubAmountButton内で使うための変数
+    /// </summary>
     public Action<bool> SetActiveRegisterInputAndProductUI_ = null;
+    /// <summary>
+    /// DisplaySubTextにあるSetActiveSubTextをSubAmountButton内で使うための変数
+    /// </summary>
     public Action<bool> SetActiveSub_ = null;
+    /// <summary>
+    /// DisplayGradeImageにあるSetActiveGradesをSubAmountButton内で使うための変数
+    /// </summary>
     public Action<bool> SetActiveGrade_ = null;
+    /// <summary>
+    /// DisplayComboにあるSetActiveComboImageをSubAmountButton内で使うための変数
+    /// </summary>
     public Action<bool> SetActiveCombo_ = null;
 
-    [SerializeField] DisplayAboutProduct DisplayProduct_ = null;
+    [SerializeField] private DisplayAboutProduct DisplayProduct_ = null;
 
-    [SerializeField] GamachanRendererChange RendererChange_ = null;
+    [SerializeField] private GamachanRendererChange RendererChange_ = null;
 
-    [SerializeField] ChooseProducts Products_ = null;
+    [SerializeField] private ChooseProducts Products_ = null;
 
-    [SerializeField] Tray Tray_ = null;
+    [SerializeField] private Tray Tray_ = null;
 
     [SerializeField] private float DelayTime_ = 0;
 

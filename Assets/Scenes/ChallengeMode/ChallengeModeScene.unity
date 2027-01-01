@@ -14015,6 +14015,7 @@ MonoBehaviour:
   AboutProduct_: {fileID: 314999981}
   Result_: {fileID: 129616573}
   Button_: {fileID: 574047187}
+  GamaRendererChange_: {fileID: 0}
   Products_: {fileID: 275113060}
   Tray_: {fileID: 1135457560}
   SkillManagement_: {fileID: 917932448}
@@ -17428,6 +17429,14 @@ PrefabInstance:
       value: NameEnter
       objectReference: {fileID: 0}
     - target: {fileID: 6177119220423015312, guid: 2a8f104664400eb47949a09fefb67198, type: 3}
+      propertyPath: m_Camera
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6177119220423015312, guid: 2a8f104664400eb47949a09fefb67198, type: 3}
+      propertyPath: m_RenderMode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6177119220423015312, guid: 2a8f104664400eb47949a09fefb67198, type: 3}
       propertyPath: m_SortingOrder
       value: 3
       objectReference: {fileID: 0}
@@ -18982,7 +18991,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 52843bc13df0e21439d3eb9cce11e1f3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GamachanRendererChange
-  Button_: {fileID: 574047187}
   Tray_: {fileID: 1135457560}
   State_: 0
   Gama_SpriteRenderer: {fileID: 11400000, guid: 9b1f18e5f8aedfa448c3371a3da21b78, type: 2}

@@ -1,18 +1,19 @@
 ﻿using UnityEngine;
 public class GameLoopManagement : MonoBehaviour
 {
-    [SerializeField] PoolManagement PoolManagement;
+    [SerializeField] private PoolManagement PoolManagement;
     [Header("ゲームの流れ")]
 
     [SerializeField] GameState gameState;
 
-    [SerializeField] DisplayCountDown CountDown_ = null;
-    [SerializeField] DisplayAboutProduct AboutProduct_ = null;
-    [SerializeField] DisplayResult Result_ = null;
-    [SerializeField] SubAmountButton Button_ = null;
-    [SerializeField] ChooseProducts Products_ = null;
-    [SerializeField] Tray Tray_ = null;
-    [SerializeField] SkillManagement SkillManagement_ = null;
+    [SerializeField] private DisplayCountDown CountDown_ = null;
+    [SerializeField] private DisplayAboutProduct AboutProduct_ = null;
+    [SerializeField] private DisplayResult Result_ = null;
+    [SerializeField] private SubAmountButton Button_ = null;
+    [SerializeField] private GamachanRendererChange GamaRendererChange_ = null;
+    [SerializeField] private ChooseProducts Products_ = null;
+    [SerializeField] private Tray Tray_ = null;
+    [SerializeField] private SkillManagement SkillManagement_ = null;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -20,6 +21,7 @@ public class GameLoopManagement : MonoBehaviour
         CountDown_.TimeLimitChange_ = TimeLimitChange;
         Products_.GameStateChangeCycle_ = GameStateChange;
         Button_.GameStateChangeCycle_ = GameStateChange;
+        Button_.GamaEmotionChange_ = GamaRendererChange_.Emotion;
         AnythingData.DataInitialize();
         PoolManagement.CoinInitialize();
     }

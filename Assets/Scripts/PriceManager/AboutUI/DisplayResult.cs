@@ -96,6 +96,11 @@ public class DisplayResult : MonoBehaviour
             yield return new WaitForSeconds(DelayTime_);
         }
 
-        RankingData.Save_Score(AnythingData.TotalScore(),SetActiveRankInUI_);
+        if(RankingData.Save_Score(AnythingData.TotalScore()))
+        {
+            AudioManager.Instance.PlaySE(AudioManager.Instance.SE[16]);
+
+            SetActiveRankInUI_?.Invoke(true);
+        }
     }
 }

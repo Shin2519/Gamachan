@@ -11,10 +11,10 @@ public class GamachanRendererChange : MonoBehaviour
         Gold
     }
 
-    [SerializeField] private SubAmountButton Button_ = null;
     [SerializeField] private Tray Tray_ = null;
 
     [SerializeField] private GamaState State_ = GamaState.None;
+
     [SerializeField] private Gama_SpriteRenderer Gama_SpriteRenderer;
 
     private SpriteRenderer GamaRenderer;
@@ -25,7 +25,6 @@ public class GamachanRendererChange : MonoBehaviour
         State_ = GamaState.Normal;
         GamaRenderer.sprite = Gama_SpriteRenderer.GetGamaEmotion_Normal(0);
         AudioManager.Instance.PlayBGM(AudioManager.Instance.BGM[0]);
-        Button_.GamaEmotionChange_ = Emotion;
         Tray_.GamaModeChange_ = ModeChange;
         Tray_.GamaEmotionChange_ = Emotion;
     }
@@ -33,7 +32,7 @@ public class GamachanRendererChange : MonoBehaviour
     /// それぞれの状態の時の表情に切り替える関数
     /// </summary>
     /// <param name="emotionNum">何番目の表情にするのか</param>
-    void Emotion(int emotionNum)
+    public void Emotion(int emotionNum)
     {
         switch(State_)
         {

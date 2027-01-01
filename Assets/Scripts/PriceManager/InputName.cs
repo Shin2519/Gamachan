@@ -94,6 +94,9 @@ public class InputName : MonoBehaviour
         else
         {
             gameObject.SetActive(false);
+
+            AudioManager.Instance.PlaySE(AudioManager.Instance.SE[16]);
+
             RankingData.Save_Name(inputField.text);
         }
         AudioManager.Instance.PlaySE(AudioManager.Instance.SE[1]);

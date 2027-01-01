@@ -7,6 +7,8 @@ public class Timelimit : MonoBehaviour
     [SerializeField,Header("制限時間")] private float TimeLimit_ = 105.0f;
 
     private float CurrentTime_ = 0;
+
+    private float PastTime_ = 0;
     /// <summary>
     /// 外部から今の時間を参照したりするためのプロパティ変数
     /// </summary>
@@ -37,5 +39,7 @@ public class Timelimit : MonoBehaviour
     public void AddTime(int add)
     {
         CurrentTime_ += add;
+
+        PastTime_ = CurrentTime_;
     }
 }
