@@ -39,12 +39,15 @@ public class Timelimit : MonoBehaviour
     public void AddTime(int add)
     {
         CurrentTime_ += add;
-
-        PastTime_ = CurrentTime_;
     }
 
     public void SaveTime()
     {
         PastTime_ = CurrentTime_;
+    }
+
+    public void AddSpeedBonus()
+    {
+        AnythingData.AddSpeedBonus(PastTime_,CurrentTime_);
     }
 }

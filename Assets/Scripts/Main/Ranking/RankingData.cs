@@ -56,7 +56,7 @@ public static class RankingData
     {
         data.datadetails.Add(new DataDetail { Score = score, Name = string.Empty });
 
-        List<DataDetail> sort_details = data.datadetails.OrderByDescending(x => x.Score).ToList();
+        List<DataDetail> sort_details = data.datadetails.OrderByDescending(x => x.Score).Take(5).ToList();
 
         data.datadetails = sort_details;
     }

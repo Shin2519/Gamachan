@@ -6,6 +6,8 @@ using UnityEngine;
 /// </summary>
 public class Tray : MonoBehaviour
 {
+    public Action<bool> GaugeColorChange_ = null;
+
     /// <summary>
     /// GamachanRendererChangeにあるModeChangeをTray内で使うための変数
     /// </summary>
@@ -118,6 +120,8 @@ public class Tray : MonoBehaviour
     /// <returns></returns>
     IEnumerator GaugeDown()
     {
+        GaugeColorChange_?.Invoke(true);
+
         while (GaugeAmount_ > 0)
         {
             GaugeAmount_ -= GaugeDownAmount_;
@@ -125,6 +129,7 @@ public class Tray : MonoBehaviour
 
             yield return null;
         }
+        GaugeColorChange_?.Invoke(false);
         GamaModeChange_?.Invoke(1);
         GamaEmotionChange_?.Invoke(0);
 

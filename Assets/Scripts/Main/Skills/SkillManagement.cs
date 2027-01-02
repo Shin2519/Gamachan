@@ -20,11 +20,9 @@ public class SkillManagement : MonoBehaviour
         {
         case SkillType.Golden:
              Tray_.IsGaugeMax = true;
-                TimeLimit_.SaveTime();
              break;
         case SkillType.NormalLocked:
              Tray_.GaugeLock(true);
-                TimeLimit_.SaveTime();
                 break;
         case SkillType.AddTime5:
              TimeLimit_.AddTime(5);

@@ -4161,7 +4161,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5313fb02a490581479376d99e0477de6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Timelimit
-  TimeLimit_: 105
+  TimeLimit_: 30
 --- !u!1001 &413487763
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14011,14 +14011,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameLoopManagement
   PoolManagement: {fileID: 1135457557}
   gameState: 0
-  CountDown_: {fileID: 1760101517}
+  GamaRendererChange_: {fileID: 1964754742}
   AboutProduct_: {fileID: 314999981}
-  Result_: {fileID: 129616573}
-  Button_: {fileID: 574047187}
-  GamaRendererChange_: {fileID: 0}
-  Products_: {fileID: 275113060}
-  Tray_: {fileID: 1135457560}
   SkillManagement_: {fileID: 917932448}
+  CountDown_: {fileID: 1760101517}
+  Products_: {fileID: 275113060}
+  Button_: {fileID: 574047187}
+  Result_: {fileID: 129616573}
+  TimeLimit_: {fileID: 381981482}
+  Tray_: {fileID: 1135457560}
 --- !u!1 &1396965660
 GameObject:
   m_ObjectHideFlags: 0
@@ -15967,6 +15968,7 @@ MonoBehaviour:
   Tray_: {fileID: 1135457560}
   Gauge_: {fileID: 1625353224}
   GaugeBG_: {fileID: 1922591513}
+  ColorChangeSpeed_: 1.5
 --- !u!1 &1627772736
 GameObject:
   m_ObjectHideFlags: 0

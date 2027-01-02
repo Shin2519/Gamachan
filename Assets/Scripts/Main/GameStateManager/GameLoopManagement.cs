@@ -6,14 +6,15 @@ public class GameLoopManagement : MonoBehaviour
 
     [SerializeField] GameState gameState;
 
-    [SerializeField] private DisplayCountDown CountDown_ = null;
-    [SerializeField] private DisplayAboutProduct AboutProduct_ = null;
-    [SerializeField] private DisplayResult Result_ = null;
-    [SerializeField] private SubAmountButton Button_ = null;
     [SerializeField] private GamachanRendererChange GamaRendererChange_ = null;
-    [SerializeField] private ChooseProducts Products_ = null;
-    [SerializeField] private Tray Tray_ = null;
+    [SerializeField] private DisplayAboutProduct AboutProduct_ = null;
     [SerializeField] private SkillManagement SkillManagement_ = null;
+    [SerializeField] private DisplayCountDown CountDown_ = null;
+    [SerializeField] private ChooseProducts Products_ = null;
+    [SerializeField] private SubAmountButton Button_ = null;
+    [SerializeField] private DisplayResult Result_ = null;
+    [SerializeField] private Timelimit TimeLimit_ = null;
+    [SerializeField] private Tray Tray_ = null;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -50,9 +51,11 @@ public class GameLoopManagement : MonoBehaviour
             case GameState.GoodsSelectPhase:
                 SkillManagement_.ExecuteSkill();
                 AboutProduct_.DisplayProduct();
+                TimeLimit_.SaveTime();
                 gameState = GameState.GamaSakePhase;
                 break;
             case GameState.GamaSakePhase:
+                TimeLimit_.AddSpeedBonus();
                 gameState = GameState.RegisterPhase;
                 break;
             case GameState.RegisterPhase:
